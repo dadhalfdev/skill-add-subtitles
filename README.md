@@ -52,6 +52,8 @@ Copy `.env.example` to `.env` and fill in a single key.
 
 If both variables are set, Mistral is used unless you pass `--provider openrouter`.
 
+Don't want to bring an API key? Skip this local script and run the hosted actor through the **Apify MCP** (section below).
+
 ---
 
 ## 📦 Prerequisites
@@ -135,11 +137,13 @@ Open the MP4: you should see uppercase captions with a highlight jumping from wo
 
 ---
 
-## ☁️ Hosted Apify option
+## ☁️ Hosted Apify / MCP Option
 
-This local skill does **not** require Apify. If you'd rather not install FFmpeg and Chromium, use the hosted actor (3 minutes / 50 MB per run):
+This local skill does **not** require Apify, but it does need a Mistral or OpenRouter API key. If you want to caption a video **without your own STT key** — or you prefer hosted runs, scheduling, cloud storage, or MCP tool access — run the hosted actor through the **Apify MCP**:
 
 👉 [www.apify.com/dadhalfdev/add-subtitles-to-videos](https://www.apify.com/dadhalfdev/add-subtitles-to-videos)
+
+For MCP harnesses, connect the Apify actor as a tool and pass the same core input fields: `video`, `fontFamily`, `fontSize`, `textColor`, `highlightColor`, `outlineColor`, `uppercase`, `position`, `maxWordsPerCaption`, and `language`. Each hosted run is one video, at most 3 minutes and 50 MB.
 
 ---
 

@@ -35,6 +35,8 @@ Set **one** key before running. Never commit values, never echo them in chat, ne
 
 If both are set, Mistral wins unless `--provider openrouter`. A key starting with `sk-or-` is treated as OpenRouter. `--api-key` works but env vars are preferred.
 
+If the user does **not** want to provide an API key, do not run this local script. Connect the hosted Apify actor via the **Apify MCP** and pass the same core fields (`video`, `fontFamily`, `fontSize`, `textColor`, `highlightColor`, `outlineColor`, `uppercase`, `position`, `maxWordsPerCaption`, `language`): [apify.com/dadhalfdev/add-subtitles-to-videos](https://www.apify.com/dadhalfdev/add-subtitles-to-videos).
+
 `--model` overrides the default (for example `openai/whisper-large-v3` or `mistralai/voxtral-mini-transcribe` on OpenRouter).
 
 ## Input
@@ -130,7 +132,7 @@ Do not switch back to one-shot full-file transcription.
 ## Agent checklist
 
 - [ ] Confirm the video path or URL with the user.
-- [ ] Ensure `MISTRAL_API_KEY` or `OPENROUTER_API_KEY` is set in the environment (do not paste secrets into chat, rules, or commits). If they already have a transcript JSON, use `--transcript` instead.
+- [ ] If the user has no Mistral/OpenRouter key, offer the hosted actor through the Apify MCP instead of this script. Otherwise ensure `MISTRAL_API_KEY` or `OPENROUTER_API_KEY` is set in the environment (do not paste secrets into chat, rules, or commits). If they already have a transcript JSON, use `--transcript` instead.
 - [ ] Pick font, colors, position, and `max_words_per_caption` from the user request or use defaults.
 - [ ] Write output to the path the user asked for; otherwise default `subtitled-video.mp4` next to `add_subtitles.py`.
 - [ ] Treat the run as **live local render** — it may take several minutes and needs FFmpeg + Chromium.
