@@ -1,0 +1,13 @@
+{
+  "video": "https://example.com/talking-head.mp4",
+  "fontFamily": "montserrat",
+  "fontSize": 40,
+  "textColor": "#FFFFFF",
+  "highlightColor": "#003399",
+  "outlineColor": "#000000",
+  "uppercase": true,
+  "position": "bottom",
+  "maxWordsPerCaption": 5,
+  "language": "en",
+  "provider": "auto"
+}

@@ -1,0 +1,4 @@
+requests
+python-dotenv
+playwright
+git+https://github.com/francozanardi/pycaps.git
